@@ -575,6 +575,23 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.dropdown.open').forEach(d => d.classList.remove('open')); });
 
+/* 로고 (CHJ 이니셜) */
+let logoSeq = 0;
+function logoSvg(size = 34) {
+    const id = 'lg' + (++logoSeq);
+    return `<svg class="brand-logo" width="${size}" height="${size}" viewBox="0 0 40 40" role="img" aria-label="CHJ">
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset=".6" stop-color="#3b82f6"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+      <rect width="40" height="40" rx="11" fill="url(#${id})"/>
+      <text x="20" y="25.2" text-anchor="middle" font-family="inherit" font-weight="800" font-size="13.5" letter-spacing="-.4" fill="#fff">CHJ</text></svg>`;
+}
+/* 파비콘 (모든 페이지 공통) */
+(function addFavicon() {
+    if (document.querySelector('link[rel="icon"]')) return;
+    const l = document.createElement('link');
+    l.rel = 'icon'; l.type = 'image/svg+xml'; l.href = 'assets/img/logo.svg';
+    document.head.appendChild(l);
+})();
+
 /* ────────────────────────────────────────────
    10. 헤더 / 푸터
 ──────────────────────────────────────────── */
@@ -613,7 +630,7 @@ function renderHeader() {
       ${pend ? `<div class="deploy-banner">${icon('clock')}<span>방금 반영한 변경사항 ${pend}건이 배포 중입니다. GitHub Pages 반영까지 보통 1~2분 걸리며, 그동안 이 브라우저에서 먼저 보여드립니다.</span></div>` : ''}
       <header class="site-header">
         <div class="container nav-inner">
-          <a class="brand" href="index.html"><span class="brand-mark">HC</span><span>HoJin Choi</span></a>
+          <a class="brand" href="index.html" aria-label="HoJin Choi 홈">${logoSvg(34)}<span>HoJin Choi</span></a>
           <nav class="nav-links" id="nav-links" aria-label="주 메뉴">${links}</nav>
           <div class="nav-actions">
             <button class="icon-btn" data-theme-toggle aria-label="테마 전환" title="테마 전환"><span data-theme-icon>${icon(Theme.get() === 'dark' ? 'sun' : 'moon')}</span></button>
@@ -677,6 +694,6 @@ window.App = {
     SITE, COLLECTIONS, Auth, GH, Data, Pending, Theme,
     $, $$, esc, stripHtml, readingMinutes, fmtBytes, fmtDate, itemDate, legacyDateFields, debounce, uid, safeFileName, getParam,
     b64encodeUtf8, fileToBase64, fileToDataURL, compressImage, icon, toast, flash, confirmDialog, openOverlay, closeOverlay,
-    boot, initReveal, refreshBanner, storageGet, storageSet, storageDel,
+    boot, initReveal, refreshBanner, logoSvg, storageGet, storageSet, storageDel,
 };
 })();
