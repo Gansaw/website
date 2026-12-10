@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV | HoJin Choi</title>
+    <meta name="description" content="최호진 이력서 — 학력, 경력, 기술, 수료증">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('site:theme')||'dark'}catch(e){}</script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="cv">
+<div id="site-header"></div>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <p class="eyebrow no-print">📋 Curriculum Vitae</p>
+            <h1>HoJin Choi <span style="color:var(--text-3);font-weight:600;font-size:.6em">최호진</span></h1>
+            <p class="lead">AI Researcher · 데이터 품질과 시계열 딥러닝</p>
+        </div>
+    </section>
+
+    <div class="container cv-wrap">
+        <div>
+            <!-- ✏️ 이 페이지의 학력·경력·기술 내용은 HTML을 직접 수정해 관리합니다. -->
+            <section class="cv-section reveal">
+                <h2>Education</h2>
+                <!-- 대학원 합격 후 여기에 추가:
+                <div class="cv-entry"><time>2027.03 – 현재</time><div><h3>부산대학교 일반대학원 정보융합공학과 (AI) 석사과정</h3><p>지도교수: ○○○ · Data Quality Lab</p></div></div>
+                -->
+                <div class="cv-entry"><time>2015.03 – 2023.02</time><div><h3>부경대학교 시스템경영공학부</h3><p>공학사 · 기술데이터공학 전공</p></div></div>
+            </section>
+
+            <section class="cv-section reveal">
+                <h2>Experience</h2>
+                <div class="cv-entry"><time>2023.12 – 현재</time><div><h3>티오엠에스 (TOMS) · 연구원 <span class="badge tone-green" style="vertical-align:2px;margin-left:.3rem">재직 중</span></h3>
+                    <p>데이터 분석 및 AI 모델 개발</p>
+                    <ul>
+                        <li>대규모 시계열 데이터 전처리 및 품질 개선 — 결측·이상치 탐지와 보정</li>
+                        <li>시계열 딥러닝 모델(BiLSTM + Self-Attention) 개발 및 ONNX 기반 배포 파이프라인 구축</li>
+                        <li>통계 분석 기반 데이터 분석·시각화 도구 개발</li>
+                    </ul></div></div>
+            </section>
+
+            <section class="cv-section reveal">
+                <h2>Training</h2>
+                <div class="cv-entry"><time>2023.04 – 2023.09</time><div><h3>부산대학교 K-Digital Training 3기</h3><p>AI 데이터 분석 및 풀스택 교육과정 수료</p></div></div>
+            </section>
+
+            <section class="cv-section reveal">
+                <h2>Research Interests</h2>
+                <div class="skill-rows">
+                    <div><b>Data Quality</b><span>시계열 데이터의 결측치·이상치 탐지 및 복원 (time-series imputation)</span></div>
+                    <div><b>Time-series DL</b><span>RNN / Attention 기반 시계열 모델링과 예측</span></div>
+                    <div><b>Decision Making</b><span>강화학습을 활용한 의사결정 최적화</span></div>
+                </div>
+            </section>
+
+            <section class="cv-section reveal">
+                <h2>Skills</h2>
+                <div class="skill-rows">
+                    <div><b>Languages</b><span>Python, MATLAB, R, SQL</span></div>
+                    <div><b>ML / DL</b><span>PyTorch, PyTorch Lightning, TensorFlow, scikit-learn, XGBoost, ONNX</span></div>
+                    <div><b>Data</b><span>Pandas, NumPy, 통계 분석, 시계열 전처리</span></div>
+                    <div><b>Analysis</b><span>시계열 분석, 이상치 탐지, 통계적 검정</span></div>
+                </div>
+            </section>
+
+            <section class="cv-section reveal" id="certificates">
+                <h2><span>Certificates</span><span id="certAdd"></span></h2>
+                <div class="cert-list" id="certList"></div>
+            </section>
+        </div>
+
+        <aside class="cv-side no-print">
+            <a class="btn btn-primary btn-block" id="pdfBtn" href="assets/files/cv.pdf" download hidden></a>
+            <button class="btn btn-secondary btn-block" id="printBtn"></button>
+            <div class="box" id="adminBox" hidden>
+                <b style="color:var(--text)">관리자</b><br>직접 만든 CV PDF를 올리면 다운로드 버튼이 생깁니다.
+                <button class="btn btn-secondary btn-sm btn-block" style="margin-top:.7rem" id="uploadBtn"></button>
+                <input type="file" id="pdfInput" accept="application/pdf" hidden>
+            </div>
+            <div class="box">최종 업데이트 <b style="color:var(--text)" id="updated"></b><br><span class="hint">인쇄 시 메뉴·버튼은 빠지고 CV 본문만 출력됩니다.</span></div>
+        </aside>
+    </div>
+</main>
+
+<div id="site-footer"></div>
+
+<!-- 수료증 이미지 뷰어 -->
+<div class="overlay lightbox" id="viewer" aria-hidden="true">
+    <button class="icon-btn close" id="viewerClose" aria-label="닫기"></button>
+    <img id="viewerImg" alt="">
+</div>
+
+<!-- 데이터 저장 영역 (HTML 주석 내 JSON) — 수료증 등록/수정/삭제 시 GitHub API로 자동 갱신됩니다 -->
+<!--__CERTS_DATA_START__
+[{"id":"cert_1776187280699","title":"IBM AI Engineering","platform":"Coursera","issuer":"IBM","issuedDate":"2026-04-13","url":"","desc":"","imgUrl":"https://Gansaw.github.io/website/assets/certificates/cert_1776187277865.png","date":"2026. 4. 15.","time":"오전 02:21"},{"id":"cert_1776186888318","title":"Google AI Essentials","platform":"Coursera","issuer":"Google","issuedDate":"2026-04-04","url":"","desc":"","imgUrl":"https://Gansaw.github.io/website/assets/certificates/cert_1776186886149.png","date":"2026. 4. 15.","time":"오전 02:14"},{"id":"cert_1774689500651","title":"Generative AI for Digital Marketing  Specialization","platform":"Coursera","issuer":"IBM","issuedDate":"2026-03-28","url":"https://www.coursera.org/account/accomplishments/specialization/KI1BGXZ8W9EM","desc":"","imgUrl":"https://Gansaw.github.io/website/assets/certificates/cert_1774689496626.png","date":"2026. 3. 28.","time":"오후 06:18"},{"id":"cert_1774111191699","title":"DATA ANALYTICS FOUNDATIONS","platform":"UTS","issuer":"University of Technology Sydney","issuedDate":"2023-01-05","url":"","desc":"","imgUrl":"https://Gansaw.github.io/website/assets/certificates/cert_1774111949644.png","date":"2026. 3. 22.","time":"오전 01:52"}]
+__CERTS_DATA_END__-->
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/render.js"></script>
+<script>
+(function () {
+    const { Auth, GH, Data, Pending, $, $$, esc, icon, toast, confirmDialog, openOverlay, closeOverlay, fileToBase64 } = App;
+    const admin = Auth.isAdmin();
+    const issued = c => new Date((c.issuedDate || '1970-01-01') + 'T00:00:00');
+    let certs = Data.load('certificate').sort((a, b) => issued(b) - issued(a));
+
+    function renderCerts() {
+        $('#certList').innerHTML = certs.length ? certs.map(c => Render.certCard(c, { admin })).join('')
+            : '<p class="hint">등록된 수료증이 없습니다.</p>';
+        App.initReveal();
+        const hid = decodeURIComponent(location.hash.slice(1));
+        const el = hid && $(`.cert-row[data-id="${CSS.escape(hid)}"]`);
+        if (el) { el.style.borderColor = 'var(--primary)'; el.style.boxShadow = '0 0 0 3px var(--primary-soft)'; setTimeout(() => el.scrollIntoView({ block: 'center', behavior: 'smooth' }), 200); }
+    }
+
+    $('#printBtn').innerHTML = `${icon('file')} 인쇄 / PDF로 저장`;
+    $('#printBtn').addEventListener('click', () => window.print());
+    $('#pdfBtn').innerHTML = `${icon('download')} CV PDF 다운로드`;
+    $('#updated').textContent = App.fmtDate(new Date(document.lastModified));
+    fetch('assets/files/cv.pdf', { method: 'HEAD', cache: 'no-store' }).then(r => { if (r.ok) $('#pdfBtn').hidden = false; }).catch(() => {});
+
+    if (admin) {
+        $('#certAdd').innerHTML = `<a class="link-btn" href="write.html?type=certificate">${icon('plus')}수료증 추가</a>`;
+        $('#adminBox').hidden = false;
+        $('#uploadBtn').innerHTML = `${icon('upload')} CV PDF 업로드`;
+        $('#uploadBtn').addEventListener('click', () => $('#pdfInput').click());
+        $('#pdfInput').addEventListener('change', async e => {
+            const f = e.target.files[0]; if (!f) return;
+            if (f.type !== 'application/pdf') return toast('PDF 파일만 올릴 수 있습니다.', 'error');
+            const btn = $('#uploadBtn'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> 업로드 중…';
+            try {
+                await GH.replaceBase64('assets/files/cv.pdf', await fileToBase64(f), '📎 Upload CV PDF');
+                toast('CV PDF가 업로드되었습니다. 사이트 반영까지 1~2분 걸립니다.');
+                $('#pdfBtn').hidden = false; $('#pdfBtn').href = Pending.rawPath('assets/files/cv.pdf');
+            } catch (err) { toast(err.message, 'error'); }
+            btn.disabled = false; btn.innerHTML = `${icon('upload')} CV PDF 업로드`;
+        });
+    }
+
+    // 수료증 뷰어 / 삭제
+    const viewer = $('#viewer');
+    $('#viewerClose').innerHTML = icon('close');
+    viewer.addEventListener('click', e => { if (e.target !== $('#viewerImg')) closeOverlay(viewer); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOverlay(viewer); });
+    $('#certList').addEventListener('click', async e => {
+        if (e.target.closest('[data-stop]')) return;
+        const v = e.target.closest('[data-action="view"]');
+        if (v) {
+            const c = certs.find(x => String(x.id) === v.dataset.id);
+            if (c.imgUrl) { $('#viewerImg').src = c._pending ? Pending.rawPath(c.imgUrl) : Pending.local(c.imgUrl); openOverlay(viewer); }
+            else if (c.fileUrl) window.open(c.fileUrl, '_blank');
+        }
+        const del = e.target.closest('[data-action="delete"]');
+        if (del) {
+            const c = certs.find(x => String(x.id) === del.dataset.id);
+            const ok = await confirmDialog({ title: '수료증을 삭제할까요?', message: `<b>${esc(c.title)}</b><br>되돌릴 수 없습니다.`, confirmText: '삭제', danger: true });
+            if (!ok) return;
+            try {
+                await GH.updateCollection('certificate', list => list.filter(x => String(x.id) !== String(c.id)), `🗑 Delete certificate: ${c.title}`);
+                Pending.remove('certificate', c.id); certs = certs.filter(x => x !== c); renderCerts();
+                toast('삭제되었습니다. 사이트 반영까지 1~2분 걸립니다.');
+            } catch (err) { toast(err.message, 'error'); }
+        }
+    });
+
+    App.boot();
+    renderCerts();
+})();
+</script>
+</body>
+</html>

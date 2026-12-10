@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publications | HoJin Choi</title>
+    <meta name="description" content="논문, 학회 발표, 기술 보고서">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('site:theme')||'dark'}catch(e){}</script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="publication">
+<div id="site-header"></div>
+<main id="app"></main>
+<div id="site-footer"></div>
+
+<!-- 데이터 저장 영역 (HTML 주석 내 JSON) — 등록/수정/삭제 시 GitHub API로 자동 갱신됩니다 -->
+<!--__PUBS_DATA_START__
+[]
+__PUBS_DATA_END__-->
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/render.js"></script>
+<script>
+(function () {
+    const { COLLECTIONS, Auth, GH, Data, Pending, $, $$, esc, icon, toast, confirmDialog } = App;
+    const col = COLLECTIONS.publication;
+    const admin = Auth.isAdmin();
+    const yearOf = p => +p.year || new Date(p.createdAt || Date.now()).getFullYear();
+    let items = Data.load('publication').sort((a, b) => yearOf(b) - yearOf(a) || App.itemDate(b) - App.itemDate(a));
+    let type = 'all';
+    const app = $('#app');
+
+    function shell() {
+        const counts = {};
+        items.forEach(p => { const c = Data.cat('publication', p); counts[c] = (counts[c] || 0) + 1; });
+        const used = Object.keys(col.categories).filter(k => counts[k]);
+        app.innerHTML = `
+          <section class="page-hero">
+            <div class="container hero-row">
+              <div>
+                <p class="eyebrow">📄 Publications</p>
+                <h1>Publications</h1>
+                <p class="lead">논문, 학회 발표, 기술 보고서</p>
+              </div>
+              ${admin ? `<a class="btn btn-primary" href="write.html?type=publication">${icon('plus')} 논문·발표 추가</a>` : ''}
+            </div>
+          </section>
+          <section class="container">
+            ${items.length ? `<div class="toolbar">
+              <div class="chips">
+                <button class="chip" data-t="all">전체 <span class="count">${items.length}</span></button>
+                ${used.map(k => `<button class="chip" data-t="${k}">${esc(col.categories[k].label)} <span class="count">${counts[k]}</span></button>`).join('')}
+              </div>
+              <span class="hint">* 밑줄은 본인</span>
+            </div>` : ''}
+            <div id="list"></div>
+          </section>`;
+        $$('.chip[data-t]').forEach(b => b.addEventListener('click', () => { type = b.dataset.t; render(); }));
+        render();
+    }
+
+    function render() {
+        $$('.chip[data-t]').forEach(b => b.classList.toggle('active', b.dataset.t === type));
+        const list = type === 'all' ? items : items.filter(p => Data.cat('publication', p) === type);
+        if (!list.length) {
+            $('#list').innerHTML = `<div class="empty"><div class="empty-icon">📝</div><strong>준비 중입니다</strong>
+                석사 과정의 연구 결과와 학회 발표를 이곳에 정리할 예정입니다.
+                ${admin ? `<div><a class="btn btn-primary" href="write.html?type=publication">${icon('plus')} 첫 항목 추가</a></div>` : ''}</div>`;
+            return;
+        }
+        const years = [...new Set(list.map(yearOf))];
+        $('#list').innerHTML = years.map(y => `
+            <div class="pub-year">
+              <h2>${y}</h2>
+              <div class="pub-list">${list.filter(p => yearOf(p) === y).map(p => Render.pubItem(p, { admin })).join('')}</div>
+            </div>`).join('');
+        App.initReveal();
+    }
+
+    app.addEventListener('click', async e => {
+        const a = e.target.closest('[data-action]');
+        if (!a) return;
+        const it = items.find(x => String(x.id) === a.dataset.id);
+        if (a.dataset.action === 'abstract') {
+            const box = $(`[data-abstract="${CSS.escape(a.dataset.id)}"]`);
+            box.hidden = !box.hidden;
+        }
+        if (a.dataset.action === 'cite') {
+            try { await navigator.clipboard.writeText(Render.citation(it)); toast('인용 정보가 복사되었습니다.'); }
+            catch (_) { toast('복사하지 못했습니다.', 'error'); }
+        }
+        if (a.dataset.action === 'delete') {
+            e.stopPropagation();
+            const ok = await confirmDialog({ title: '이 항목을 삭제할까요?', message: `<b>${esc(it.title)}</b><br>목록에서 삭제되며 되돌릴 수 없습니다.`, confirmText: '삭제', danger: true });
+            if (!ok) return;
+            try {
+                await GH.updateCollection('publication', list => list.filter(x => String(x.id) !== String(it.id)), `🗑 Delete publication: ${it.title}`);
+                Pending.remove('publication', it.id);
+                items = items.filter(x => x !== it);
+                shell(); toast('삭제되었습니다. 사이트 반영까지 1~2분 걸립니다.');
+            } catch (err) { toast(err.message, 'error'); }
+        }
+    });
+
+    App.boot();
+    shell();
+})();
+</script>
+</body>
+</html>

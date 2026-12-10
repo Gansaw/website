@@ -1,9 +1,9 @@
 # HoJin Choi — Portfolio Website
 
-비행 데이터 분석가이자 AI 엔지니어 최호진의 개인 포트폴리오 웹사이트입니다.  
-데이터 분석, 머신러닝 프로젝트, 아티클, 수료증 관리 기능을 담고 있습니다.
+AI 연구원 최호진의 개인 연구·포트폴리오 웹사이트입니다.
+별도 서버 없이 **GitHub Pages + GitHub API**만으로 로그인·글쓰기·수정·삭제가 동작합니다.
 
-**🌐 Live Website**: [gansaw.github.io/website](https://gansaw.github.io/website)
+**🌐 Live**: [gansaw.github.io/website](https://gansaw.github.io/website)
 
 ---
 
@@ -11,127 +11,72 @@
 
 ```
 website/
-├── index.html          # 메인 페이지 (About me / Skills / Career / Contact)
-├── project.html        # 프로젝트 목록 및 상세 모달 (WYSIWYG 에디터 내장)
-├── article.html        # 아티클 목록 및 읽기 뷰 (WYSIWYG 에디터 내장)
-├── certificate.html    # 수료증 목록 및 이미지 뷰어
-├── style.css           # 통합 스타일시트
-├── assets/
-│   └── certificates/   # 수료증 이미지 자동 업로드 경로
-└── README.md           # 프로젝트 문서
+├── index.html          # About — 프로필, 연구 관심 분야, News, Selected Research, Recent Writing, Contact
+├── research.html       # 연구·프로젝트 목록 + 상세(?id=)  ← PROJECTS 블록 (Abstract/Problem/Approach/Results/Limitations)
+├── publications.html   # 논문·발표 (연도별, 인용 복사)     ← PUBS 블록
+├── writing.html        # 논문 리뷰 · 인사이트 · 공부 노트   ← WRITING 블록
+├── cv.html             # 이력서 (인쇄/PDF 저장, CV PDF 업로드) + 수료증 ← CERTS 블록
+├── login.html · write.html
+├── project.html · article.html · study.html · certificate.html   # 이전 주소 → 새 페이지로 자동 이동 (?id= 유지)
+├── style.css
+└── assets/ (js · img · certificates · uploads · files)
 ```
 
----
-
-## 📄 페이지 소개
-
-### 🏠 index.html — 메인 페이지
-About me, Skills, Career, Contact 섹션으로 구성된 단일 페이지입니다.  
-상단 네비게이션에서 About me / Project / Article / Certificate / Contact로 직접 이동할 수 있습니다.
-
-### 🔬 project.html — 프로젝트
-Statistics / Data Analysis / AI·ML 카테고리로 필터링할 수 있는 프로젝트 카드 목록입니다.  
-카드 클릭 시 Problem · Solution · Results 및 Quill 에디터로 작성한 상세 설명을 모달로 확인할 수 있습니다.
-
-### 📝 article.html — 아티클
-Insight / Paper Review 카테고리의 아티클 카드 목록입니다.  
-카드 클릭 또는 View Details 버튼으로 본문 읽기 뷰로 전환되며, 파일 첨부 기능도 지원합니다.
-
-### 🎓 certificate.html — 수료증
-플랫폼을 직접 입력할 수 있는 수료증 카드 목록입니다. (필터 버튼 없음)  
-발급일은 연월일까지 입력 가능하며, 수료증 이미지를 업로드하면 GitHub `assets/certificates/` 경로에 자동 커밋됩니다.  
-썸네일 클릭 시 전체화면 이미지 뷰어가 열리고, Verify 버튼으로 외부 수료증 URL로 바로 이동할 수 있습니다.
+✏️ 손으로 고치는 곳: `index.html`의 소개·관심 분야·News, `cv.html`의 학력·경력·기술 (주석으로 표시)
+🖊 관리자 화면에서 쓰는 곳: Research · Publications · Writing · 수료증 · CV PDF
 
 ---
 
-## ✨ 주요 기능
+## 🔑 로그인
 
-### ✍️ WYSIWYG 에디터 (project / article / diary)
-**Quill.js** 기반으로 HTML 태그 없이 글꼴·크기·굵기·목록·인용구·링크 등을 시각적으로 편집할 수 있습니다.
+1. 우측 상단 **로그인** → [토큰 발급](https://github.com/settings/tokens/new?scopes=repo&description=portfolio-write) (`repo` 권한, 또는 Fine-grained 토큰의 `Contents: Read and write`)
+2. 토큰을 붙여넣고 **GitHub 토큰으로 로그인**
+   - GitHub API로 **사용자 확인 + 저장소 쓰기 권한**을 검증한 뒤에만 로그인됩니다.
+   - "로그인 상태 유지" 체크 시 브라우저에 보관, 해제 시 탭을 닫으면 로그아웃됩니다.
+   - 이전 버전에서 페이지별로 저장해 둔 토큰이 있으면 원클릭으로 이전됩니다.
+3. 로그인하면 헤더에 프로필 메뉴, **글쓰기** 버튼, 카드의 **⋯ (수정/삭제)** 메뉴가 나타납니다. 방문자에게는 보이지 않습니다.
 
-### 🚀 GitHub API 실시간 연동
-작성·수정·삭제한 내용이 GitHub REST API를 통해 레포지토리에 직접 커밋되어 실시간으로 반영됩니다.  
-수료증 이미지는 `assets/certificates/` 경로에 별도 커밋됩니다.
+## ✍️ 글쓰기
 
-### 🎨 UI/UX
-- 각 카드 하단에 **View Details →** / **Verify →** / **Edit** / **Delete** 버튼 배치
-- 카테고리·플랫폼별 컬러 배지로 한눈에 구분 가능
-- diary 페이지는 날짜 뱃지 강조 디자인, 최신 날짜순 자동 정렬
-- 전체 스타일은 `style.css`에서 중앙 집중식으로 관리
+- **전체 화면 에디터** (Quill): 제목 / 요약 / 본문 + 사이드바(카테고리, 태그·기술 스택, 아이콘, 첨부파일)
+  - Research: 기간·역할, Problem / Approach / Results / Limitations, Code·Paper 링크, ★ 대표 연구 표시
+  - Writing: Paper Review를 고르면 리뷰할 논문 정보(제목·저자·학회·연도·링크) 입력란이 나타남
+  - Publications: 저자·학회/저널·연도·유형·상태(게재/게재 확정/심사 중/준비 중)·초록·PDF/DOI/Code/Slides 링크
+- **자동 임시저장**: 입력 1초 후 브라우저에 저장, 다시 열면 이어쓰기 제안. `Ctrl/⌘ + S` 수동 저장
+- **미리보기**: 실제 게시 화면과 동일하게 표시 (목차 포함)
+- **이미지**: 툴바 버튼·붙여넣기·드래그로 삽입 → 큰 이미지는 자동 압축 → 발행 시 `assets/uploads/`에 업로드하고 본문 경로를 치환 (HTML에 base64가 쌓이지 않음)
+- **첨부파일**: 발행 시 `assets/files/`에 업로드, 상세 페이지에 다운로드 목록 표시
+- **발행**: 진행 단계(이미지 → 첨부 → 커밋)를 보여주고 완료 후 게시물로 이동
+- **수정**: 저장소의 최신 파일을 기준으로 해당 항목만 갱신 (동시 수정 충돌 시 자동 재시도)
+
+## ⏱ 배포 대기 표시
+
+GitHub Pages는 커밋 후 반영까지 1~2분이 걸립니다. 그동안 방금 작성·수정·삭제한 내용을
+이 브라우저에서 먼저 보여주고(`배포 중` 배지 + 상단 배너), 실제 반영이 확인되면 자동으로 사라집니다.
 
 ---
 
-## 🔁 GitHub 커밋 메시지 규칙
+## 🔁 커밋 메시지 규칙
 
 | 동작 | 커밋 메시지 |
 |---|---|
-| 새 항목 등록 | `✍️ Add project/article/certificate/diary: <제목>` |
-| 항목 수정 | `✏️ Edit project/article/certificate/diary: <제목>` |
-| 항목 삭제 | `🗑 Delete project/article/certificate/diary: <제목>` |
-| 이미지 업로드 | `📎 Upload certificate image: <파일명>` |
-
----
-
-## ✍️ 사용법
-
-### 🔑 GitHub Token 설정
-글·수료증을 등록하거나 수정하려면 GitHub Personal Access Token이 필요합니다.
-
-1. 각 페이지 우측 하단 **🔑** 버튼 클릭
-2. [GitHub Token 발급 페이지](https://github.com/settings/tokens/new?scopes=repo&description=portfolio-write)에서 `repo` 권한 체크 후 발급
-3. 발급된 토큰 입력 후 **💾 저장** 클릭
-   - 토큰은 브라우저 로컬 스토리지에만 저장되며 외부로 전송되지 않습니다.
-   - 각 페이지(project / article / certificate / diary)는 별도의 토큰 키로 저장됩니다.
-
-### 📝 항목 작성 / 수정 / 삭제
-
-| 동작 | 방법 |
-|---|---|
-| 새 항목 등록 | 우측 하단 **✍️** / **🎓** / **📔** 버튼 클릭 |
-| 항목 수정 | 카드 하단 **Edit** 버튼 클릭 |
-| 항목 삭제 | 카드 하단 **Delete** 버튼 클릭 |
-
-등록 버튼을 누르면 GitHub에 즉시 커밋되며, 약 2~3초 후 페이지가 자동으로 새로고침됩니다.
-
-### 🖼️ 수료증 이미지 업로드 (certificate.html)
-1. **🎓** FAB 버튼으로 등록 모달 열기
-2. **🖼️ 이미지 선택** 버튼으로 JPG / PNG 파일 선택
-3. 미리보기 확인 후 **📤 GitHub에 등록** 클릭
-   - 이미지는 `assets/certificates/cert_<timestamp>.<ext>` 경로로 자동 커밋됩니다.
-   - 수정 시 새 이미지를 선택하지 않으면 기존 이미지가 유지됩니다.
-
----
-
-## 🛠️ 기술 스택
-
-| 구분 | 사용 기술 |
-|---|---|
-| 마크업 | HTML5 |
-| 스타일 | CSS3 (Custom Properties, Flexbox, Grid) |
-| 스크립트 | Vanilla JavaScript (ES6+) |
-| 에디터 | Quill.js (WYSIWYG) |
-| 연동 | GitHub REST API v3 |
-| 배포 | GitHub Pages |
-
----
+| 새 항목 등록 | `✍️ Add research/publication/writing/certificate: <제목>` |
+| 항목 수정 | `✏️ Edit …: <제목>` |
+| 항목 삭제 | `🗑 Delete …: <제목>` |
+| 파일 업로드 | `📎 Upload image / file / certificate image: <파일명>`, `📎 Upload CV PDF` |
 
 ## 📌 데이터 저장 방식
 
-별도의 백엔드나 데이터베이스 없이, 각 HTML 파일 내 주석 블록에 JSON 형태로 데이터를 저장합니다.
+각 HTML 파일의 주석 블록에 JSON으로 저장합니다 (기존 데이터와 호환).
 
 ```html
-<!--__PROJECTS_DATA_START__
-[{ "id": "...", "title": "...", ... }]
-__PROJECTS_DATA_END__-->
-
-<!--__ARTICLES_DATA_START__
-[{ "id": "...", "title": "...", ... }]
-__ARTICLES_DATA_END__-->
-
-<!--__CERTS_DATA_START__
-[{ "id": "...", "title": "...", "platform": "...", "issuedDate": "...", "imgUrl": "...", ... }]
-__CERTS_DATA_END__-->
+<!--__WRITING_DATA_START__
+[{ "id": "...", "title": "...", "category": "review", "excerpt": "...", "body": "<h2>…", "tags": [], "paper": { "title": "...", "venue": "...", "year": "..." }, "attachments": [], ... }]
+__WRITING_DATA_END__-->
 ```
 
-항목을 등록·수정·삭제할 때마다 해당 JSON 블록이 갱신된 채로 GitHub에 커밋됩니다.  
-수료증 이미지는 `assets/certificates/` 경로에 Base64로 디코딩되어 별도 파일로 저장됩니다.
+JSON 안의 `<` `>`는 `\u003c` `\u003e`로 이스케이프되어 본문 내용 때문에 주석이 깨지지 않습니다.
+
+## 🛠️ 기술 스택
+
+HTML5 · CSS3 (Custom Properties, Grid) · Vanilla JS (ES2020) · Quill 1.3.7 · Pretendard · GitHub REST API · GitHub Pages

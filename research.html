@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research | HoJin Choi</title>
+    <meta name="description" content="데이터 품질과 시계열 딥러닝 연구·프로젝트">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('site:theme')||'dark'}catch(e){}</script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="research">
+<div id="site-header"></div>
+<main id="app"></main>
+<div id="site-footer"></div>
+
+<!-- 데이터 저장 영역 (HTML 주석 내 JSON) — 글쓰기/수정/삭제 시 GitHub API로 자동 갱신됩니다 -->
+<!--__PROJECTS_DATA_START__
+[{"id":"c1","title":"DC 부동산 데이터 분석 및 전처리 파이프라인","desc":"워싱턴 DC 부동산 거래 데이터(2,003건, 39개 속성)를 대상으로 속성 유형 분류, 결측치 처리, 비닝, 정규화, 이산화, 이진화 전 과정을 Python으로 구현한 데이터 전처리 파이프라인입니다.","date":"2026. 8. 24.","time":"오전 01:22","type":"statistics","icon":"📊","tech":["Python","Pandas","Matplotlib","Numpy"],"problem":"원본 데이터에는 결측치와 비정상 값(가격 0원의 비시장 거래 등)이 섞여 있어, 이를 구분하지 않고 전처리하면 비닝·정규화 같은 후속 분석이 왜곡됩니다. 실제로 초기 시도에서는 모든 구간이 하나의 구간(Bin)에 쏠리는 문제가 발생했습니다.","solution":"결측 원인을 컬럼별로 분석해 차등 처리했습니다. 결측률이 미미한 컬럼은 단순 삭제하고, 리모델링 연도(YR_RMDL)처럼 결측이 \"정보 없음\"이 아니라 \"해당 없음\"을 의미하는 경우 별도 플래그와 대체값으로 처리했습니다. 또한 가격이 0원인 비시장 거래를 진짜 결측치와 분리해 정제된 서브셋을 만들고, 이 데이터로 equal-width/equal-depth 비닝, z-score 정규화, 4단계 이산화, 원-핫 인코딩을 수행했습니다.","result":"전처리 개선 후 equal-depth 비닝에서 5개 구간이 고르게 분포(약 215건씩)했고, 이산화 결과도 4개 등급이 균등하게 나뉘었습니다(약 268~269건씩). 결측치 처리 방식 개선으로 리모델링 관련 데이터 손실을 1,077건에서 0건으로 줄였습니다.","detail":"\u003ch3\u003e개요\u003c/h3\u003e\u003cp\u003e 워싱턴 DC 부동산 거래 데이터를 대상으로 속성 유형 식별부터 결측치 처리, 비닝, 정규화, 이산화, 이진화까지 전체 데이터 전처리 파이프라인을 구축했습니다.\u003c/p\u003e\u003cp\u003e\u003cbr\u003e\u003c/p\u003e\u003ch3\u003e접근 방법\u003c/h3\u003e\u003col\u003e\u003cli\u003e\u003cstrong\u003e속성 유형 식별\u003c/strong\u003e — 39개 속성을 명목/순서/구간/비율 척도로 분류하고 결측 현황 파악\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e결측치 처리 개선\u003c/strong\u003e — 단순 삭제 대신 결측의 의미를 컬럼별로 구분해 처리(예: 리모델링 이력 없음 vs 진짜 결측)\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e가격 데이터 정제\u003c/strong\u003e — 비시장 거래(가격 0원)와 결측치를 분리해 분석용 서브셋 구성\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e비닝/정규화/이산화/이진화\u003c/strong\u003e — equal-width·equal-depth 비닝, z-score 정규화, 4단계 이산화, 범주형 변수 원-핫 인코딩 적용\u003c/li\u003e\u003c/ol\u003e\u003cp\u003e\u003cbr\u003e\u003c/p\u003e\u003ch3\u003e결과\u003c/h3\u003e\u003cul\u003e\u003cli\u003eequal-depth 비닝에서 5개 구간 균등 분포 달성\u003c/li\u003e\u003cli\u003e리모델링 데이터 손실 1,077건 → 0건으로 개선\u003c/li\u003e\u003cli\u003e재사용 가능한 단일 Python 스크립트로 파이프라인 완성\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e\u003cbr\u003e\u003c/p\u003e"}]
+__PROJECTS_DATA_END__-->
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/render.js"></script>
+<script src="assets/js/posts.js"></script>
+<script>Posts.init('research');</script>
+</body>
+</html>

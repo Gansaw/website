@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글쓰기 | HoJin Choi</title>
+    <meta name="robots" content="noindex">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('site:theme')||'dark'}catch(e){}</script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="editor-page" data-page="write">
+
+<div class="editor-topbar">
+    <a class="icon-btn" id="exitBtn" href="index.html" aria-label="나가기"></a>
+    <div class="crumb"><span id="crumbType"></span><span class="sep">/</span><span id="crumbMode" class="type"></span></div>
+    <div class="save-state" id="saveState"><span class="dot"></span><span id="saveText">작성 시작 전</span></div>
+    <div class="actions">
+        <button class="icon-btn" data-theme-toggle aria-label="테마 전환"><span data-theme-icon></span></button>
+        <button class="btn btn-ghost btn-sm" id="draftBtn"><span id="draftIc"></span><span class="hide-sm">임시저장</span></button>
+        <button class="btn btn-secondary btn-sm" id="previewBtn"><span id="previewIc"></span><span class="hide-sm">미리보기</span></button>
+        <button class="btn btn-primary btn-sm" id="publishBtn"></button>
+    </div>
+</div>
+
+<div class="editor-layout">
+    <main class="editor-main" id="editorMain"></main>
+    <aside class="editor-side"><div class="side-sticky" id="editorSide"></div></aside>
+</div>
+
+<!-- 미리보기 -->
+<div class="overlay" id="previewOverlay" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-label="미리보기">
+        <div class="modal-panel-head"><span>미리보기 · 실제 게시 화면과 동일하게 표시됩니다</span><button class="icon-btn" id="previewClose" aria-label="닫기"></button></div>
+        <div class="modal-panel-body" id="previewBody"></div>
+    </div>
+</div>
+
+<!-- 발행 진행 -->
+<div class="overlay" id="progressOverlay" aria-hidden="true">
+    <div class="dialog progress-card" role="alertdialog" aria-live="polite">
+        <div id="progressIcon" class="ring"></div>
+        <h3 id="progressTitle">발행 중…</h3>
+        <p id="progressText">GitHub 저장소에 커밋하고 있습니다.</p>
+        <div class="steps" id="progressSteps"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/render.js"></script>
+<script src="assets/js/write.js"></script>
+</body>
+</html>
